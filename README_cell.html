@@ -1,0 +1,97 @@
+%%html
+<style>
+  .nb { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 1.5rem 1.8rem; max-width: 900px; }
+  .nb h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; margin: 0 0 4px; display:flex; align-items:center; gap:10px; }
+  .nb hr { border: none; border-top: 1px solid #e5e5e5; margin: 1rem 0; }
+  .nb .section-title { font-size: 15px; font-weight: 600; color: #1a1a1a; margin: 1.2rem 0 0.5rem; display:flex; align-items:center; gap:8px; }
+  .nb .section-title .icon { font-size:16px; }
+  .nb p { font-size: 14px; color: #444; line-height: 1.6; margin: 0 0 0.4rem; }
+  .nb table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.4rem 0; }
+  .nb table th { text-align: left; color: #666; font-weight: 600; padding: 6px 12px; border-bottom: 1px solid #e5e5e5; background: #f8f8f8; }
+  .nb table td { padding: 6px 12px; border-bottom: 1px solid #f0f0f0; color: #222; }
+  .nb table tr:last-child td { border-bottom: none; }
+  .nb .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.5rem 0; }
+  .nb .badge { font-size: 12px; padding: 4px 12px; border-radius: 99px; background: #f4f4f4; border: 1px solid #e0e0e0; color: #555; }
+  .nb .badge b { color: #1a1a1a; font-weight: 600; }
+  .nb .rule { background: #f0faf6; border-left: 3px solid #1D9E75; border-radius: 0 6px 6px 0; padding: 10px 16px; font-size: 13px; font-family: 'Courier New', monospace; color: #0f6e56; margin: 0.5rem 0; font-weight: 600; }
+  .nb .code { background: #f6f6f6; border: 1px solid #e5e5e5; border-radius: 6px; padding: 10px 14px; font-size: 12.5px; font-family: 'Courier New', monospace; color: #333; margin: 0.4rem 0; white-space: pre; overflow-x: auto; }
+  .nb .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0.5rem 0; }
+  .nb .metric-card { background: #f8fffe; border: 1px solid #d0ede6; border-radius: 8px; padding: 12px; text-align: center; }
+  .nb .metric-label { font-size: 11px; color: #777; margin-bottom: 4px; }
+  .nb .metric-val { font-size: 20px; font-weight: 700; color: #1D9E75; }
+  .nb .steps { padding: 0; margin: 0.3rem 0; list-style: none; }
+  .nb .steps li { display: flex; align-items: flex-start; font-size: 13px; color: #333; margin-bottom: 7px; }
+  .nb .step-num { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; border-radius: 50%; background: #1D9E75; color: #fff; font-size: 11px; font-weight: 700; margin-right: 8px; margin-top: 1px; }
+  .nb code { font-family: 'Courier New', monospace; background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #c0392b; }
+  .nb .footer { font-size: 12px; color: #aaa; margin-top: 1.2rem; font-style: italic; }
+</style>
+
+<div class="nb">
+  <h1>
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="#1D9E75" opacity="0.15"/><path d="M11 5c0 4-4 6-4 9a4 4 0 008 0c0-3-4-5-4-9z" fill="#1D9E75"/></svg>
+    Air Quality Classification Using Decision Stump
+  </h1>
+  <hr>
+
+  <div class="badges">
+    <div class="badge">👤 Student: <b>Abdullah</b></div>
+    <div class="badge">Roll No: <b>1688</b></div>
+    <div class="badge">🏫 Govt. Abdul Ali Khan College, Charsadda</div>
+    <div class="badge">Supervisor: <b>Mr. Sakin Jan</b></div>
+    <div class="badge">📚 Machine Learning — 4th Semester</div>
+  </div>
+
+  <hr>
+
+  <div class="section-title"><span class="icon">🎯</span> Objective</div>
+  <p>Build a <b>Decision Stump</b> (Decision Tree with <code>max_depth=1</code>) to classify air quality as <b>Good</b> or <b>Poor</b> using real-time environmental sensor data — demonstrating a complete supervised ML pipeline achieving ~98% accuracy.</p>
+
+  <hr>
+
+  <div class="section-title"><span class="icon">📂</span> Dataset — <code>AirQuality_data.csv</code></div>
+  <table>
+    <tr><th>Feature</th><th>Description</th><th>Range</th><th>Type</th></tr>
+    <tr><td><code>TEMP</code></td><td>Temperature (°C)</td><td>7.9 – 33.0</td><td>Feature</td></tr>
+    <tr><td><code>Hum</code></td><td>Humidity (%)</td><td>20 – 95</td><td>Feature</td></tr>
+    <tr><td><code>CO2</code></td><td>Carbon Dioxide (ppm)</td><td>300 – 1200</td><td>Feature</td></tr>
+    <tr><td><code>CO</code></td><td>Carbon Monoxide</td><td>0.0 – 3.8</td><td>Feature</td></tr>
+    <tr><td><code>class</code></td><td>Air Quality Label</td><td>0 = Good / 1 = Poor</td><td>Target</td></tr>
+  </table>
+  <p style="margin-top:6px; font-size:13px;">Total samples: <b>2,989</b> &nbsp;|&nbsp; Split: <b>80% Train / 20% Test</b> &nbsp;|&nbsp; Missing values: <b>None</b></p>
+
+  <hr>
+
+  <div class="section-title"><span class="icon">🤖</span> Algorithm</div>
+  <p>Decision Tree Classifier with <code>max_depth=1</code> using Gini impurity. CO₂ achieves <b>feature importance = 1.0</b>, making it the sole splitting feature.</p>
+  <div class="rule">IF CO₂ ≤ 155 ppm → Good Air (0) &nbsp;&nbsp; ELSE → Poor Air (1)</div>
+
+  <hr>
+
+  <div class="section-title"><span class="icon">📦</span> Required Libraries</div>
+  <div class="code">pip install pandas scikit-learn matplotlib seaborn jupyter</div>
+
+  <hr>
+
+  <div class="section-title"><span class="icon">▶️</span> How to Run</div>
+  <ul class="steps">
+    <li><span class="step-num">1</span> Place <code>AirQuality_data.csv</code> in the same folder as this notebook</li>
+    <li><span class="step-num">2</span> Run all cells top to bottom: <code>Kernel → Restart & Run All</code></li>
+    <li><span class="step-num">3</span> Modify the last cell to test custom sensor readings:</li>
+  </ul>
+  <div class="code">new_sample = pd.DataFrame({'TEMP': [22.5], 'Hum': [60], 'CO2': [500], 'CO': [2.3]})
+# Output → GOOD AIR ✅  or  POOR AIR ⚠️</div>
+
+  <hr>
+
+  <div class="section-title"><span class="icon">📊</span> Expected Results</div>
+  <div class="metrics">
+    <div class="metric-card"><div class="metric-label">Accuracy</div><div class="metric-val">~98%</div></div>
+    <div class="metric-card"><div class="metric-label">Precision</div><div class="metric-val">~95%</div></div>
+    <div class="metric-card"><div class="metric-label">Recall</div><div class="metric-val">~95%</div></div>
+    <div class="metric-card"><div class="metric-label">F1-Score</div><div class="metric-val">~96%</div></div>
+  </div>
+  <p style="margin-top:6px; font-size:13px;">8 visualizations generated: class distribution, correlation heatmap, box plots, histograms, confusion matrix, decision tree diagram, and feature importance.</p>
+
+  <hr>
+  <p class="footer">Project submitted for Machine Learning Course — 4th Semester, Govt. Abdul Ali Khan College, Charsadda.</p>
+</div>
